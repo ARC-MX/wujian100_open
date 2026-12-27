@@ -1,0 +1,77 @@
+/*
+ * Copyright (c) 2026 Wujian100 Open Zephyr port contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	model = "Wujian100 Open EVB";
+	compatible = "xuantie,wujian100-open-evb";
+
+	chosen {
+		zephyr,console = &usi0;
+		zephyr,shell-uart = &usi0;
+		zephyr,sram = &dsram0;
+		zephyr,flash = &isram0;
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <20000000>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "xuantie,e902", "riscv";
+			reg = <0>;
+			clock-frequency = <20000000>;
+			riscv,isa-base = "rv32e";
+			riscv,isa-extensions = "e", "m", "c", "zicsr", "zifencei";
+			mmu-type = "riscv,none";
+		};
+	};
+
+	isram0: flash@0 {
+		compatible = "soc-nv-flash";
+		reg = <0x00000000 0x10000>;
+	};
+
+	dsram0: sram@20000000 {
+		compatible = "mmio-sram";
+		reg = <0x20000000 0x30000>;
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "simple-bus";
+		ranges;
+		interrupt-parent = <&clic>;
+
+		clic: interrupt-controller@e000e100 {
+			compatible = "xuantie,clic";
+			#interrupt-cells = <2>;
+			interrupt-controller;
+			reg = <0xe000e100 0xb04>;
+		};
+
+		coret: timer@e000e010 {
+			compatible = "xuantie,coret";
+			reg = <0xe000e010 0x10>;
+			interrupts = <7 0>;
+		};
+
+		usi0: uart@50028000 {
+			compatible = "xuantie,wujian-usi-uart";
+			reg = <0x50028000 0x6c>;
+			interrupts = <28 0>;
+			clock-frequency = <20000000>;
+			current-speed = <115200>;
+		};
+	};
+};

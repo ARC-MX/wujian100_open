@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY_WUJIAN100
+	bool
+	select INCLUDE_RESET_VECTOR
+	select RISCV
+	select RISCV_PRIVILEGED
+	select RISCV_HAS_CLIC
+	select RISCV_VECTORED_MODE
+	select GEN_IRQ_VECTOR_TABLE
+	imply XIP
+
+if SOC_FAMILY_WUJIAN100
+
+rsource "*/Kconfig"
+
+endif # SOC_FAMILY_WUJIAN100

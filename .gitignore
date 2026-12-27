@@ -8,3 +8,9 @@ fpga/vivado/wujian100_open_utilization.rpt
 fpga/vivado/vivado_build.log
 fpga/vivado/vivado.log
 fpga/vivado/vivado.jou
+
+# Zephyr OS port workspace
+os/zephyr/
+os/.venv/
+os/build/
+os/**/__pycache__/

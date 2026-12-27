@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Xuantie E902 RISC-V CPU core
+
+compatible: "xuantie,e902"
+
+include: riscv-common.yaml

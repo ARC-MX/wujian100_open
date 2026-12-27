@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Wujian100 Open drivers"
+
+config XUANTIE_CORET_TIMER
+	bool "Xuantie E902 CORET system timer"
+	default y
+	depends on DT_HAS_XUANTIE_CORET_ENABLED
+	help
+	  Enable the E902 core-local timer (CORET) as the Zephyr system timer.
+
+config UART_WUJIAN_USI
+	bool "Wujian100 Open USI UART driver"
+	default y
+	depends on DT_HAS_XUANTIE_WUJIAN_USI_UART_ENABLED
+	select SERIAL_HAS_DRIVER
+	help
+	  Enable the polled UART driver for the Wujian100 Open USI blocks.
+
+endmenu

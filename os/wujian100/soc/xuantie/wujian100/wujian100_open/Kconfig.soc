@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_WUJIAN100_OPEN
+	bool
+	select SOC_FAMILY_WUJIAN100
+
+config SOC
+	default "wujian100_open" if SOC_WUJIAN100_OPEN

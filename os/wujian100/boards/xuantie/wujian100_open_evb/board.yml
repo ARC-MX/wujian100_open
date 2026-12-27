@@ -1,0 +1,6 @@
+board:
+  name: wujian100_open_evb
+  full_name: Wujian100 Open EVB
+  vendor: xuantie
+  socs:
+    - name: wujian100_open

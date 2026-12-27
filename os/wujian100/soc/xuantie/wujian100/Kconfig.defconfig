@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_FAMILY_WUJIAN100
+
+config RISCV_SOC_INTERRUPT_INIT
+	default y
+
+config NUM_IRQS
+	default 48
+
+config RISCV_MCAUSE_EXCEPTION_MASK
+	default 0x3FF
+
+config SYS_CLOCK_HW_CYCLES_PER_SEC
+	default $(dt_node_int_prop_int,/cpus/cpu@0,clock-frequency)
+
+config MAIN_STACK_SIZE
+	default 2048
+
+config ISR_STACK_SIZE
+	default 4096
+
+endif # SOC_FAMILY_WUJIAN100

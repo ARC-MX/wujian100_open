@@ -1,0 +1,12 @@
+identifier: wujian100_open_evb
+name: Wujian100 Open EVB
+type: mcu
+arch: riscv
+toolchain:
+  - zephyr
+  - cross-compile
+ram: 192
+flash: 64
+supported:
+  - serial
+  - uart

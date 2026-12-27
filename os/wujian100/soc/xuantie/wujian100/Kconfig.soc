@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY_WUJIAN100
+	bool
+
+config SOC_FAMILY
+	default "wujian100" if SOC_FAMILY_WUJIAN100
+
+rsource "*/Kconfig.soc"
