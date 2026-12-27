@@ -1,0 +1,10 @@
+# Vivado build outputs
+fpga/vivado/wujian100_open_2024_1/
+fpga/vivado/.vivado-ai/
+fpga/vivado/.Xil/
+fpga/vivado/wujian100_open.bit
+fpga/vivado/wujian100_open_timing.rpt
+fpga/vivado/wujian100_open_utilization.rpt
+fpga/vivado/vivado_build.log
+fpga/vivado/vivado.log
+fpga/vivado/vivado.jou

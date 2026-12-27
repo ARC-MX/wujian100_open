@@ -33,18 +33,14 @@
     3. source setup.csh         //if not success you can touch a new file named setup.csh and copy the content to the new file. then source the new file
     4. cd wujian100_open/workdir
     5. if you want to use iverilog as simulation tool please execute the command '../tools/run_case -sim_tool iverilog ../case/timer/timer_test.c' or if you want to use vcs as simulation tool please execute the command '../tools/run_case -sim_tool vcs ../case/timer/timer_test.c'
-# Get ready for FPGA bit generation
-    1. make sure you have the synplify and license
-    2. cd wujian100_open/fpga/synplify
-    3. execute the synplify and load the wujian100_open_200t_3b.prj file
-    4. input the command 'sdc2fdc' in synplify
-    5. start the synplify
-    6. after synplify generated the netlist we will use vivado for P&R and generated the bit file
-    7. make sure you have the vivado and licese
-    8. cd wujian100_open/fpga/vivado
-    9. run tcl use file 'wujian100_open_200t_3b_prj.tcl'
-    10. program the bit file to the fpga board
-    11. enjoy the application development
+# Get ready for FPGA bit generation (Vivado 2024.1, pure Vivado flow)
+    1. make sure you have Vivado 2024.1 and license
+    2. cd wujian100_open/fpga/vivado
+    3. run 'make bit' (or: vivado -mode batch -source wujian100_open_2024_1.tcl)
+       the script does RTL synthesis + P&R + bitstream in one run,
+       output bit file is copied to fpga/vivado/wujian100_open.bit
+    4. program the bit file to the fpga board
+    5. enjoy the application development
 # How to get the debug tool
     download from the url https://occ.t-head.cn/community/download?id=616215132330000384 
 # How to get the IDE for development

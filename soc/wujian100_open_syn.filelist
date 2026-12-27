@@ -26,6 +26,8 @@
 ./apb0.v
 ./apb1_sub_top.v
 ./gpio0.v
+./gpio_pad_wrapper.v
+./pad_wrapper.v
 ./tim4.v
 ./tim3.v
 ./clkgen.v

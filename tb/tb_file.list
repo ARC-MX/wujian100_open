@@ -26,6 +26,8 @@ $wujian100_open_PATH/soc/tim7.v
 $wujian100_open_PATH/soc/apb0.v
 $wujian100_open_PATH/soc/apb1_sub_top.v
 $wujian100_open_PATH/soc/gpio0.v
+$wujian100_open_PATH/soc/gpio_pad_wrapper.v
+$wujian100_open_PATH/soc/pad_wrapper.v
 $wujian100_open_PATH/soc/tim4.v
 $wujian100_open_PATH/soc/tim3.v
 $wujian100_open_PATH/soc/clkgen.v
